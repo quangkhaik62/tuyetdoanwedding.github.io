@@ -277,6 +277,20 @@ section { padding: 60px 0; position: relative; }
     background: var(--primary); color: white; font-weight: bold;
     box-shadow: 0 2px 8px rgba(188, 136, 135, 0.4);
 }
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+}
+.location-info {
+    padding: 24px 18px;
+    text-align: center;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.venue-name { color: var(--primary); margin-bottom: 8px; }
+.venue-address { margin: 10px 0 16px; }
 .map-frame {
     border-radius: 15px; overflow: hidden; height: 300px; width: 100%;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05); background: #eee;
