@@ -1,4 +1,4 @@
-# 💍 Lễ Báo Hỷ | Thành Đoàn & Thị Tuyết
+# 💍 Lễ Vu Quy | Thành Đoàn & Thị Tuyết
 
 Chào mừng đến với website thiệp mời đám cưới điện tử của **Thành Đoàn & Thị Tuyết**.
 
