@@ -51,11 +51,11 @@ function copyToClipboard(text, btnElement) {
 }
 
 // --- ĐẾM NGƯỢC ---
-var targetDate = new Date("Jan 11, 2026 11:00:00").getTime();
+var targetDate = Date.parse("2026-12-27T10:00:00+07:00");
 
 var countdownInterval = setInterval(function() {
     var now = new Date().getTime();
-    var distance = targetDate - now;
+    var distance = Math.max(0, targetDate - now);
 
     var d = Math.floor(distance / (1000 * 60 * 60 * 24));
     var h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -69,7 +69,7 @@ var countdownInterval = setInterval(function() {
         document.getElementById("intro-seconds").innerText = s < 10 ? "0" + s : s;
     }
 
-    if (distance < 0) {
+    if (distance === 0) {
         clearInterval(countdownInterval);
     }
 }, 1000);
