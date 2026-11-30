@@ -333,11 +333,21 @@ section { padding: 60px 0; position: relative; }
 .invite-card:hover .corner { width: 50px; height: 50px; }
 
 .invite-logo {
-    width: 120px;
-    height: auto;
-    opacity: 0.9;
+    display: inline-grid;
+    place-items: center;
+    width: 108px;
+    aspect-ratio: 1;
     margin-bottom: 20px;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    padding-right: 0.07em;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    outline: 1px solid rgba(188, 136, 135, 0.45);
+    outline-offset: -6px;
+    background: #fdf6f5;
+    color: #9a6260;
+    font: 500 2.65rem / 1 var(--font-serif);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.07em;
 }
 .invite-title {
     font-family: var(--font-title);
@@ -410,29 +420,29 @@ section { padding: 60px 0; position: relative; }
     color: #6d4c41 !important;
 }
 .wc-date-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: center;
-    gap: 15px;
+    gap: clamp(6px, 2.2vw, 14px);
     margin-bottom: 20px;
 }
 .wc-col-side {
-    flex: 1;
     border-top: 1px solid #6d4c41;
     border-bottom: 1px solid #6d4c41;
     padding: 12px 0;
     font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
+    font-size: clamp(0.8rem, 4vw, 1.35rem);
+    font-variant-numeric: lining-nums;
     text-transform: uppercase;
     white-space: nowrap;
 }
 .wc-col-center {
     font-family: 'Playfair Display', serif;
-    font-size: 6rem;
-    line-height: 0.8;
+    font-size: clamp(3.35rem, 15vw, 4.8rem);
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
     font-weight: 500;
     color: var(--primary);
-    padding: 0 10px;
 }
 .wc-lunar {
     font-family: 'Playfair Display', italic;
@@ -464,8 +474,7 @@ section { padding: 60px 0; position: relative; }
 .loc-btn:hover { background: var(--primary); color: white; }
 
 @media (max-width: 480px) {
-    .wc-col-side { font-size: 1rem; padding: 8px 0; }
-    .wc-col-center { font-size: 4rem; }
+    .wc-col-side { padding: 8px 0; }
     .wc-title { font-size: 1.8rem; }
 }
 
@@ -558,13 +567,12 @@ section { padding: 60px 0; position: relative; }
 .gift-card {
     background: white; padding: 30px; border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center;
-    flex: 1; min-width: 300px; max-width: 400px;
+    width: min(100%, 300px);
     border: 1px solid rgba(188, 136, 135, 0.2); transition: transform 0.3s;
 }
 .gift-card:hover { transform: translateY(-5px); }
 .qr-img { 
-    width: 200px; height: 200px; object-fit: contain; 
-    border: 1px solid #eee; padding: 10px; border-radius: 10px; margin-bottom: 15px;
+    display: block; width: 220px; max-width: 100%; height: auto; margin: 0 auto;
 }
 .bank-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
 .bank-name { font-size: 0.9rem; color: #888; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
