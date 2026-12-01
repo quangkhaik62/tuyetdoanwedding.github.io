@@ -1,5 +1,12 @@
 // --- KHỞI TẠO AOS ANIMATION ---
-AOS.init({ duration: 800, once: true, offset: 100 });
+window.AOS?.init({ duration: 800, once: true, offset: 100 });
+
+const guestName = new URLSearchParams(location.search).get('khach')?.trim().slice(0, 100);
+if (guestName) {
+    const guestLabel = document.getElementById('guest-name');
+    guestLabel.textContent = guestName;
+    guestLabel.parentElement.hidden = false;
+}
 
 // --- BIẾN GLOBAL ---
 var audio = document.getElementById("bg-music");
@@ -102,4 +109,33 @@ form.addEventListener('submit', function(e) {
             btnSubmit.disabled = false;
             console.error('Error!', error.message);
         });
+});
+
+// --- XEM ẢNH CƯỚI ---
+const photoButtons = Array.from(document.querySelectorAll('.gallery-wall .photo-inner'));
+const photoViewer = document.getElementById('photo-viewer');
+const viewerImage = photoViewer.querySelector('img');
+const viewerPosition = photoViewer.querySelector('.viewer-position');
+let photoIndex = 0;
+
+function showPhoto(index) {
+    photoIndex = (index + photoButtons.length) % photoButtons.length;
+    const photo = photoButtons[photoIndex].querySelector('img');
+    viewerImage.src = photo.src;
+    viewerImage.alt = photo.alt;
+    viewerPosition.textContent = `${photoIndex + 1} / ${photoButtons.length}`;
+}
+
+photoButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+        showPhoto(index);
+        photoViewer.showModal();
+    });
+});
+photoViewer.querySelector('.viewer-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
+photoViewer.querySelector('.viewer-next').addEventListener('click', () => showPhoto(photoIndex + 1));
+photoViewer.querySelector('.viewer-close').addEventListener('click', () => photoViewer.close());
+photoViewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+    if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
 });

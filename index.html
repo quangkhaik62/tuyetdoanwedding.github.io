@@ -12,7 +12,7 @@
     <meta property="og:image:height" content="2560" />
     <meta property="og:image:alt" content="Ảnh cưới của Thành Đoàn và Thị Tuyết" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lễ Vu Quy | Thành Đoàn & Thị Tuyết</title>
     
     <!-- Google Fonts -->
@@ -57,6 +57,10 @@
                 <div><span id="intro-hours">00</span><small>Giờ</small></div><span>:</span>
                 <div><span id="intro-minutes">00</span><small>Phút</small></div><span>:</span>
                 <div><span id="intro-seconds">00</span><small>Giây</small></div>
+            </div>
+            <div class="guest-dedication" hidden>
+                <span>Trân trọng kính mời</span>
+                <strong id="guest-name"></strong>
             </div>
             <button class="btn-main" onclick="openInvitation()">
                 <i class="fas fa-heart"></i>  Mở Thiệp
@@ -163,9 +167,11 @@
                     <div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div>
                     <div class="cal-day special-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div><div class="cal-day"></div><div class="cal-day"></div>
                 </div>
-                <div style="margin-top: 20px;">
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85+vu+quy+%26+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+%7C+Th%C3%A0nh+%C4%90o%C3%A0n+%26+Th%E1%BB%8B+Tuy%E1%BA%BFt&amp;dates=20261227%2F20261228&amp;ctz=Asia%2FHo_Chi_Minh&amp;details=10%3A00+%E2%80%93+L%E1%BB%85+vu+quy+t%E1%BA%A1i+t%C6%B0+gia+nh%C3%A0+g%C3%A1i%2C+ph%C6%B0%E1%BB%9Dng+T%C3%A2n+Kh%C3%A1nh.%0A11%3A00+%E2%80%93+Ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+t%E1%BA%A1i+S%E1%BA%A3nh+Hoa+H%E1%BB%93ng+1%2C+Rosa+Palace%2C+ph%C6%B0%E1%BB%9Dng+An+Ph%C3%BA." target="_blank" class="btn-main" style="font-size: 0.9rem;">Lưu Lịch</a>
-                </div>
+                <nav class="event-actions" aria-label="Thao tác dành cho khách mời">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85+vu+quy+%26+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+%7C+Th%C3%A0nh+%C4%90o%C3%A0n+%26+Th%E1%BB%8B+Tuy%E1%BA%BFt&amp;dates=20261227%2F20261228&amp;ctz=Asia%2FHo_Chi_Minh&amp;details=10%3A00+%E2%80%93+L%E1%BB%85+vu+quy+t%E1%BA%A1i+t%C6%B0+gia+nh%C3%A0+g%C3%A1i%2C+ph%C6%B0%E1%BB%9Dng+T%C3%A2n+Kh%C3%A1nh.%0A11%3A00+%E2%80%93+Ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+t%E1%BA%A1i+S%E1%BA%A3nh+Hoa+H%E1%BB%93ng+1%2C+Rosa+Palace%2C+ph%C6%B0%E1%BB%9Dng+An+Ph%C3%BA." target="_blank" class="btn-main">Lưu lịch</a>
+                    <a class="event-action" href="#location">Xem địa điểm</a>
+                    <a class="event-action" href="#rsvp">Xác nhận tham dự</a>
+                </nav>
             </div>
         </div>
     </section>
@@ -208,22 +214,22 @@
             <div class="gallery-wall">
                 <div class="photo-card" data-aos="fade-up">
                     <div class="tape-strip"></div>
-                    <div class="photo-inner"><img src="image/img1.jpg" alt="Wedding Photo 1"></div>
+                    <button type="button" class="photo-inner" aria-label="Xem ảnh cưới 1"><img src="image/img1.jpg" alt="Ảnh cưới 1 của Thành Đoàn và Thị Tuyết" loading="lazy" width="1704" height="2560"></button>
                     <div class="photo-caption"><i class="fas fa-heart"></i></div>
                 </div>
                 <div class="photo-card" data-aos="fade-up">
                     <div class="tape-strip"></div>
-                    <div class="photo-inner"><img src="image/img2.jpg" alt="Wedding Photo 2"></div>
+                    <button type="button" class="photo-inner" aria-label="Xem ảnh cưới 2"><img src="image/img2.jpg" alt="Ảnh cưới 2 của Thành Đoàn và Thị Tuyết" loading="lazy" width="1704" height="2560"></button>
                     <div class="photo-caption"><i class="fas fa-heart"></i></div>
                 </div>
                 <div class="photo-card" data-aos="fade-up">
                     <div class="tape-strip"></div>
-                    <div class="photo-inner"><img src="image/img3.jpg" alt="Wedding Photo 3"></div>
+                    <button type="button" class="photo-inner" aria-label="Xem ảnh cưới 3"><img src="image/img3.jpg" alt="Ảnh cưới 3 của Thành Đoàn và Thị Tuyết" loading="lazy" width="1704" height="2560"></button>
                     <div class="photo-caption"><i class="fas fa-heart"></i></div>
                 </div>
                 <div class="photo-card" data-aos="fade-up">
                     <div class="tape-strip"></div>
-                    <div class="photo-inner"><img src="image/img4.jpg" alt="Wedding Photo 4"></div>
+                    <button type="button" class="photo-inner" aria-label="Xem ảnh cưới 4"><img src="image/img4.jpg" alt="Ảnh cưới 4 của Thành Đoàn và Thị Tuyết" loading="lazy" width="1704" height="2560"></button>
                     <div class="photo-caption"><i class="fas fa-heart"></i></div>
                 </div>
             </div>
@@ -243,10 +249,10 @@
                 </p>
                 <form id="wedding-form" class="rsvp-form">
                     <div class="input-group">
-                        <input type="text" name="TenKhach" placeholder="Tên của bạn" required>
+                        <input type="text" name="TenKhach" aria-label="Tên của bạn" placeholder="Tên của bạn" required>
                     </div>
                     <div class="input-group">
-                        <select name="SoLuong" required>
+                        <select name="SoLuong" aria-label="Số người tham dự" required>
                             <option value="" disabled selected>Bạn đi mấy người?</option>
                             <option value="1">Mình đi 1 mình</option>
                             <option value="2">Mình đi 2 người</option>
@@ -255,7 +261,7 @@
                         </select>
                     </div>
                     <div class="input-group">
-                        <textarea name="LoiNhan" rows="3" placeholder="Lời chúc gửi đến cô dâu chú rể..."></textarea>
+                        <textarea name="LoiNhan" aria-label="Lời chúc" rows="3" placeholder="Lời chúc gửi đến cô dâu chú rể..."></textarea>
                     </div>
                     <button type="submit" class="btn-main submit-btn">
                         <i class="fas fa-paper-plane"></i> Gửi Xác Nhận
@@ -1468,6 +1474,16 @@ Ivf6VG3agB1Sp0qKpU6UAPooooAKToOKWkPSgCCiiigAr+Bv/grt/wA5fv8Au3//ANs6/vkr+Bv/AIK7
     </footer>
 
 </div>
+
+<dialog id="photo-viewer" class="photo-viewer" aria-label="Album ảnh cưới">
+    <button type="button" class="viewer-close" aria-label="Đóng ảnh">×</button>
+    <img alt="">
+    <div class="viewer-controls">
+        <button type="button" class="viewer-prev" aria-label="Ảnh trước">‹</button>
+        <output class="viewer-position" aria-live="polite"></output>
+        <button type="button" class="viewer-next" aria-label="Ảnh tiếp theo">›</button>
+    </div>
+</dialog>
 
 <!-- Libraries -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
