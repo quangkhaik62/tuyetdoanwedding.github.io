@@ -15,12 +15,12 @@ var overlay = document.getElementById("intro-overlay");
 
 // --- MỞ THIỆP ---
 function openInvitation() {
-    document.getElementById("intro-overlay").classList.add("is-open");
+    overlay.classList.add("is-open");
+    overlay.inert = true;
     document.body.classList.remove("no-scroll");
-
-    setTimeout(function() { 
-        if (audio.paused) playMusic(); 
-    }, 600);
+    document.body.classList.add("invitation-open");
+    document.getElementById("home").focus({ preventScroll: true });
+    if (audio.paused) playMusic();
 }
 
 // --- NHẠC NỀN ---
@@ -117,6 +117,7 @@ const photoViewer = document.getElementById('photo-viewer');
 const viewerImage = photoViewer.querySelector('img');
 const viewerPosition = photoViewer.querySelector('.viewer-position');
 let photoIndex = 0;
+let swipeStart = null;
 
 function showPhoto(index) {
     photoIndex = (index + photoButtons.length) % photoButtons.length;
@@ -139,3 +140,25 @@ photoViewer.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
     if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
 });
+
+viewerImage.addEventListener('touchstart', (event) => {
+    const touch = event.touches[0];
+    swipeStart = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+}, { passive: true });
+viewerImage.addEventListener('touchcancel', () => { swipeStart = null; });
+viewerImage.addEventListener('touchend', (event) => {
+    if (!swipeStart || event.touches.length !== 0) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart.x;
+    const dy = touch.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+        showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+    }
+}, { passive: true });
+
+// --- LƯU MÃ MỪNG CƯỚI ---
+const giftQr = document.querySelector('#gift .qr-img');
+const qrDownload = document.querySelector('.qr-download');
+qrDownload.href = giftQr.src;
+qrDownload.hidden = false;
