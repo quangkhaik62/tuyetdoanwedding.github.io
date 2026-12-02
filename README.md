@@ -1,6 +1,6 @@
-# 💍 Lễ Vu Quy | Thành Đoàn & Thị Tuyết
+# 💍 Lễ Vu Quy | Vũ Tuyết & Thành Đoàn
 
-Chào mừng đến với website thiệp mời đám cưới điện tử của **Thành Đoàn & Thị Tuyết**.
+Chào mừng đến với website thiệp mời đám cưới điện tử của **Vũ Tuyết & Thành Đoàn**.
 
 🔗 **Xem Demo:** [https://quangkhaik62.github.io/tuyetdoanwedding.github.io/](https://quangkhaik62.github.io/tuyetdoanwedding.github.io/)
 
