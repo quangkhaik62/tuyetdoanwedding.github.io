@@ -17,20 +17,20 @@
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
     
     <!-- Icons & Animation Libraries -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=burgundy-1">
 </head>
 <body class="no-scroll">
 <div class="mobile-container">
 
     <!-- HOA RƠI -->
-    <div class="falling-leaves">
+    <div class="falling-leaves" aria-hidden="true">
         <div class="leaf"></div><div class="leaf"></div>
         <div class="leaf"></div><div class="leaf"></div>
         <div class="leaf"></div><div class="leaf"></div>
@@ -38,19 +38,22 @@
 
     <!-- INTRO OVERLAY (RÈM) -->
     <div id="intro-overlay">
-        <div class="curtain-panel curtain-left">
+        <div class="curtain-panel curtain-left" aria-hidden="true">
             <span class="curtain-pattern"></span>
             <span class="corner-deco top-left"></span>
             <span class="corner-deco bottom-left"></span>
         </div>
-        <div class="curtain-panel curtain-right">
+        <div class="curtain-panel curtain-right" aria-hidden="true">
             <span class="curtain-pattern"></span>
             <span class="corner-deco top-right"></span>
             <span class="corner-deco bottom-right"></span>
         </div>
-        <div class="intro-content" data-aos="zoom-out">
+        <div class="intro-content">
             <div class="intro-lebaohy">Lễ Vu Quy</div>
-            <div class="intro-names">Thành Đoàn & Thị Tuyết</div>
+            <div class="intro-portrait">
+                <img src="image/background1.jpg" alt="Ảnh cưới Thành Đoàn và Thị Tuyết" width="1704" height="2560" fetchpriority="high">
+            </div>
+            <div class="intro-names">Thành Đoàn <span>&amp;</span> Thị Tuyết</div>
             <div class="intro-date">CHỦ NHẬT, 27 . 12 . 2026</div>
             <div id="intro-countdown">
                 <div><span id="intro-days">00</span><small>Ngày</small></div><span>:</span>
@@ -73,8 +76,8 @@
         <div class="hero-bg"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <div style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 10px;">Save The Date</div>
-            <div class="hero-title">Thành Đoàn <br> <span style="font-size: 2.5rem; font-family: var(--font-main);">&</span> Thị Tuyết</div>
+            <p class="hero-kicker">Lễ Vu Quy</p>
+            <h1 class="hero-title">Thành Đoàn <span>&amp;</span> Thị Tuyết</h1>
             <div class="hero-date">27 . 12 . 2026</div>
         </div>
     </header>
@@ -210,7 +213,6 @@
     <section id="gallery">
         <div class="container">
             <div class="section-title" data-aos="fade-up">Album Hình Cưới</div>
-            <div class="bg-deco-text">Sweet Moments</div>
             <div class="gallery-wall">
                 <div class="photo-card" data-aos="fade-up">
                     <div class="tape-strip"></div>
@@ -233,9 +235,7 @@
                     <div class="photo-caption"><i class="fas fa-heart"></i></div>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 50px;" data-aos="fade-up">
-                <p style="font-family: 'Great Vibes'; font-size: 1.8rem; color: #BC8887;">Hạnh phúc ngày chung đôi</p>
-            </div>
+            <p class="gallery-signoff" data-aos="fade-up">Hạnh phúc ngày chung đôi</p>
         </div>
     </section>
 
