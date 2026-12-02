@@ -129,11 +129,12 @@ section { padding: 60px 0; position: relative; }
 }
 .intro-names {
     margin-bottom: 10px;
-    font: 600 clamp(2.25rem, 8vw, 3.45rem) / 0.95 var(--font-serif);
+    font: italic 600 clamp(2.25rem, 8vw, 3.45rem) / 1.03 var(--font-serif);
     color: #fff7e9;
     text-wrap: balance;
 }
-.intro-names span, .hero-title span {
+.partner-name { display: inline-block; white-space: nowrap; }
+.name-ampersand {
     font-style: italic;
     font-weight: 500;
     color: var(--gold);
@@ -301,7 +302,7 @@ section { padding: 60px 0; position: relative; }
     margin-bottom: 9px;
 }
 .hero-title {
-    font: 600 clamp(2.5rem, 10vw, 4.5rem) / 0.95 var(--font-serif);
+    font: italic 600 clamp(2.5rem, 10vw, 4.5rem) / 1.03 var(--font-serif);
     margin-bottom: 16px;
     text-wrap: balance;
     text-shadow: 0 2px 18px #210a14b0;
@@ -350,7 +351,7 @@ section { padding: 60px 0; position: relative; }
 @keyframes sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
 @keyframes pulseHeart { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
-.name-highlight { font-family: var(--font-script); font-size: 3rem; color: var(--primary); line-height: 1.2; margin-top: 10px;}
+.name-highlight { font: italic 600 3rem / 1.2 var(--font-serif); color: var(--primary); margin-top: 10px; }
 .couple-desc { font-size: 0.95rem; color: #666; padding: 0 10px; }
 
 /* --- CALENDAR & LOCATION --- */
@@ -482,10 +483,8 @@ section { padding: 60px 0; position: relative; }
     font-size: 1rem; color: #555; line-height: 1.8; margin-bottom: 30px;
 }
 .invite-signature {
-    font-family: var(--font-script);
-    font-size: 2.5rem;
+    font: italic 600 clamp(1.85rem, 7vw, 2.5rem) / 1.1 var(--font-serif);
     color: var(--primary);
-    transform: rotate(-3deg);
     display: inline-block;
 }
 
@@ -711,26 +710,80 @@ section { padding: 60px 0; position: relative; }
     display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px; 
 }
 .gift-card {
-    background: white; border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center;
-    width: min(100%, 300px);
-    border: 1px solid rgba(188, 136, 135, 0.2);
+    width: min(100%, 330px);
+    text-align: center;
 }
 .gift-card summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 18px 12px;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 8px 4px 18px;
+    border-radius: 12px;
     list-style: none;
-    color: #7a4f4e;
+    color: var(--wine);
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
 }
 .gift-card summary::-webkit-details-marker { display: none; }
-.gift-chevron { transition: transform 250ms ease; }
-.gift-card[open] .gift-chevron { transform: rotate(180deg); }
-.gift-content { padding: 0 20px 20px; }
+.gift-card summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
+.gift-envelope {
+    position: relative;
+    isolation: isolate;
+    width: min(82vw, 268px);
+    aspect-ratio: 1.62;
+    border-radius: 6px;
+    background: #55192c;
+    box-shadow: 0 14px 24px #55192c35;
+    perspective: 680px;
+}
+.gift-envelope-paper, .gift-envelope-pocket, .gift-envelope-flap, .gift-envelope-seal {
+    position: absolute;
+}
+.gift-envelope-paper {
+    inset: 12% 8% 8%;
+    border: 5px double #bf9b63;
+    background: #fff5e0;
+    border-radius: 3px;
+    transition: transform 420ms ease;
+}
+.gift-envelope-pocket {
+    inset: 0;
+    border: 1px solid #d6af774d;
+    border-radius: inherit;
+    background: linear-gradient(155deg, #a64c62, #6c233a 70%);
+    clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+}
+.gift-envelope-flap {
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, #9c405a, #6b2139 65%);
+    clip-path: polygon(0 0, 100% 0, 50% 66%);
+    transform-origin: top;
+    transition: transform 420ms ease;
+}
+.gift-envelope-seal {
+    display: grid;
+    place-items: center;
+    top: 49%;
+    left: 50%;
+    width: 47px;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border: 3px double #f8dfb6;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #eed19b, #bd8c54);
+    box-shadow: 0 3px 8px #2d0d1a70;
+    color: #4d192a;
+    font: italic 700 1.12rem var(--font-serif);
+    transition: opacity 180ms ease;
+}
+.gift-card[open] .gift-envelope-flap { transform: rotateX(142deg); z-index: -1; }
+.gift-card[open] .gift-envelope-paper { transform: translateY(-14%); }
+.gift-card[open] .gift-envelope-seal { opacity: 0; }
+.gift-close-label, .gift-card[open] .gift-open-label { display: none; }
+.gift-card[open] .gift-close-label { display: inline; }
+.gift-content { padding: 16px 20px 20px; background: #fffaf3; border: 1px solid #dcbcaa; border-radius: 14px; }
 .gift-card[open] .gift-content { animation: wedding-reveal 320ms ease-out both; }
 .qr-download { margin-top: 14px; }
 .qr-download[hidden] { display: none; }
@@ -741,7 +794,7 @@ section { padding: 60px 0; position: relative; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .falling-leaves { display: none; }
-    .curtain-panel, .intro-content, .gift-chevron, .photo-inner img { transition: none; }
+    .curtain-panel, .intro-content, .gift-envelope-flap, .gift-envelope-paper, .gift-envelope-seal, .photo-inner img { transition: none; }
     .invitation-open .hero-content, .invitation-open .hero-bg, .gift-card[open] .gift-content { animation: none; }
     [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
@@ -756,6 +809,7 @@ section { padding: 60px 0; position: relative; }
 .copy-btn i { margin-right: 5px; }
 
 /* --- FOOTER --- */
+.footer-names { margin-bottom: 10px; color: var(--wine); font: italic 600 1.55rem var(--font-serif); }
 footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; font-size: 0.8rem; }
 
 /* --- RSVP FORM --- */
