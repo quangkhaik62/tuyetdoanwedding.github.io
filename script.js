@@ -58,7 +58,7 @@ function copyToClipboard(text, btnElement) {
 }
 
 // --- ĐẾM NGƯỢC ---
-var targetDate = Date.parse("2026-12-27T10:00:00+07:00");
+var targetDate = Date.parse("2026-12-27T08:30:00+07:00");
 
 var countdownInterval = setInterval(function() {
     var now = new Date().getTime();
