@@ -24,7 +24,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=burgundy-1">
+    <link rel="stylesheet" href="style.css?v=envelope-1">
 </head>
 <body class="no-scroll">
 <div class="mobile-container">
@@ -53,7 +53,7 @@
             <div class="intro-portrait">
                 <img src="image/background1.jpg" alt="Ảnh cưới Vũ Tuyết và Thành Đoàn" width="1704" height="2560" fetchpriority="high">
             </div>
-            <div class="intro-names">Vũ Tuyết <span>&amp;</span> Thành Đoàn</div>
+            <div class="intro-names"><span class="partner-name">Vũ Tuyết</span> <span class="name-ampersand">&amp;</span> <span class="partner-name">Thành Đoàn</span></div>
             <div class="intro-date">CHỦ NHẬT, 27 . 12 . 2026</div>
             <div id="intro-countdown">
                 <div><span id="intro-days">00</span><small>Ngày</small></div><span>:</span>
@@ -77,7 +77,7 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <p class="hero-kicker">Lễ Vu Quy</p>
-            <h1 class="hero-title">Vũ Tuyết <span>&amp;</span> Thành Đoàn</h1>
+            <h1 class="hero-title"><span class="partner-name">Vũ Tuyết</span> <span class="name-ampersand">&amp;</span> <span class="partner-name">Thành Đoàn</span></h1>
             <div class="hero-date">27 . 12 . 2026</div>
         </div>
     </header>
@@ -282,9 +282,14 @@
             <div class="gift-grid">
                 <details class="gift-card" data-aos="fade-up">
                     <summary>
-                        <i class="fas fa-gift" aria-hidden="true"></i>
-                        <span>Mở hộp mừng cưới</span>
-                        <i class="fas fa-chevron-down gift-chevron" aria-hidden="true"></i>
+                        <span class="gift-envelope" aria-hidden="true">
+                            <span class="gift-envelope-paper"></span>
+                            <span class="gift-envelope-pocket"></span>
+                            <span class="gift-envelope-flap"></span>
+                            <span class="gift-envelope-seal">TĐ</span>
+                        </span>
+                        <span class="gift-open-label">Mở thiệp mừng cưới</span>
+                        <span class="gift-close-label">Đóng thiệp mừng cưới</span>
                     </summary>
                     <div class="gift-content">
                         <img src="data:image/jpeg;base64,
@@ -1476,7 +1481,7 @@ Ivf6VG3agB1Sp0qKpU6UAPooooAKToOKWkPSgCCiiigAr+Bv/grt/wA5fv8Au3//ANs6/vkr+Bv/AIK7
 
     <!-- FOOTER -->
     <footer>
-        <p style="font-size: 1.2rem; font-family: var(--font-script); margin-bottom: 10px;">Vũ Tuyết & Thành Đoàn</p>
+        <p class="footer-names">Vũ Tuyết &amp; Thành Đoàn</p>
         <p>Thank you for being part of our big day!</p>
         <div style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">
             Made with <span class="footer-heart">❤</span> for our wedding.
