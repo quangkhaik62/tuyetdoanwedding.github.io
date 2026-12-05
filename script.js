@@ -103,6 +103,10 @@ const wishObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 let pendingWish;
 
+const wishDateFormat = new Intl.DateTimeFormat('vi-VN', {
+    dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh',
+});
+
 function showWish(wish, newest = false) {
     if (displayedWishes.has(wish.id)) return;
     displayedWishes.add(wish.id);
@@ -114,7 +118,18 @@ function showWish(wish, newest = false) {
     const message = document.createElement('p');
     author.textContent = wish.name;
     message.textContent = wish.message;
-    card.append(author, message);
+    card.append(author);
+    if (wish.created_at) {
+        const date = new Date(wish.created_at);
+        if (Number.isFinite(date.getTime())) {
+            const time = document.createElement('time');
+            time.dateTime = date.toISOString();
+            time.textContent = wishDateFormat.format(date);
+            time.className = 'wish-time';
+            card.append(time);
+        }
+    }
+    card.append(message);
     if (newest) {
         card.classList.add('wish-new');
         wishList.prepend(card);

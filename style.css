@@ -864,7 +864,7 @@ footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; 
 .wish-status { margin-top: 12px; }
 .wish-book {
     max-width: 400px;
-    margin: 28px auto 0;
+    margin: 0 auto;
     padding: clamp(16px, 5vw, 26px);
     border: 1px solid #ba8965;
     border-radius: 16px;
@@ -900,5 +900,7 @@ footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; 
 @media (prefers-reduced-motion: reduce) {
     #wish-list .wish-reveal, #wish-list .wish-new { animation: none; }
 }
-#rsvp [hidden] { display: none; }
-#rsvp button:disabled { opacity: 0.65; cursor: wait; }
+#rsvp [hidden], #guestbook [hidden] { display: none; }
+#rsvp button:disabled, #guestbook button:disabled { opacity: 0.65; cursor: wait; }
+
+.wish-time { display: block; margin-top: 3px; color: #704c56; font-size: 0.8rem; }
