@@ -81,34 +81,95 @@ var countdownInterval = setInterval(function() {
     }
 }, 1000);
 
-// --- GỬI FORM VỀ GOOGLE SHEET ---
-var scriptURL = 'https://script.google.com/macros/s/AKfycbyQvE3D1wH35X2kkRQl_u9mNWMOMSeg2cDPsA3BoP3A-Q6IJfZbhqEDqFHRYfVIyppegw/exec';
+// --- SỔ LỜI CHÚC ---
+const guestbookUrl = document.getElementById('rsvp').dataset.guestbookUrl;
+const wishForm = document.getElementById('wedding-form');
+const wishName = wishForm.elements.namedItem('name');
+const wishMessage = wishForm.elements.namedItem('message');
+const wishSubmit = wishForm.querySelector('button[type="submit"]');
+const wishStatus = document.getElementById('form-message');
+const wishList = document.getElementById('wish-list');
+const listStatus = document.getElementById('wish-list-status');
+const moreWishes = document.getElementById('more-wishes');
+const displayedWishes = new Set();
+let olderThan = null;
+let pendingWish;
 
-var form = document.forms['wedding-form'];
-var msgBox = document.getElementById("form-message");
-var btnSubmit = document.querySelector(".submit-btn");
+function showWish(wish, newest = false) {
+    if (displayedWishes.has(wish.id)) return;
+    displayedWishes.add(wish.id);
 
-form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
-    btnSubmit.disabled = true;
-    msgBox.style.display = "none";
+    const card = document.createElement('li');
+    const author = document.createElement('strong');
+    const message = document.createElement('p');
+    author.textContent = wish.name;
+    message.textContent = wish.message;
+    card.append(author, message);
+    if (newest) wishList.prepend(card);
+    else wishList.append(card);
+    listStatus.hidden = true;
+}
 
-    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-        .then(function(response) {
-            msgBox.style.display = "block";
-            msgBox.innerHTML = '<span class="msg-success"><i class="fas fa-check-circle"></i> Cảm ơn bạn! Chúng mình đã nhận được thông tin.</span>';
-            btnSubmit.innerHTML = '<i class="fas fa-check"></i> Đã Gửi Xong';
-            form.reset();
-        })
-        .catch(function(error) {
-            msgBox.style.display = "block";
-            msgBox.innerHTML = '<span class="msg-error">Có lỗi xảy ra! Bạn vui lòng thử lại hoặc nhắn tin trực tiếp nhé.</span>';
-            btnSubmit.innerHTML = '<i class="fas fa-paper-plane"></i> Gửi Lại';
-            btnSubmit.disabled = false;
-            console.error('Error!', error.message);
+async function loadWishes() {
+    moreWishes.disabled = true;
+    try {
+        const url = new URL(guestbookUrl);
+        if (olderThan !== null) url.searchParams.set('before', olderThan);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Không tải được lời chúc.');
+        const { wishes, next } = await response.json();
+        wishes.forEach(wish => showWish(wish));
+        olderThan = next;
+        moreWishes.hidden = next === null;
+        moreWishes.textContent = 'Xem thêm lời chúc';
+        listStatus.textContent = 'Bạn có thể gửi lời chúc đầu tiên.';
+        listStatus.hidden = displayedWishes.size > 0;
+    } catch {
+        listStatus.textContent = 'Chưa tải được lời chúc.';
+        listStatus.hidden = false;
+        moreWishes.textContent = 'Thử tải lại';
+        moreWishes.hidden = false;
+    } finally {
+        moreWishes.disabled = false;
+    }
+}
+
+moreWishes.addEventListener('click', loadWishes);
+loadWishes();
+
+wishForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (wishSubmit.disabled) return;
+
+    const name = wishName.value.trim();
+    const message = wishMessage.value.trim();
+    wishStatus.hidden = false;
+    if (!name || !message) {
+        wishStatus.textContent = 'Bạn nhập cả tên và lời chúc nhé.';
+        return;
+    }
+    if (pendingWish?.name !== name || pendingWish?.message !== message) {
+        pendingWish = { name, message, submissionId: crypto.randomUUID() };
+    }
+    wishSubmit.disabled = wishName.disabled = wishMessage.disabled = true;
+    wishStatus.textContent = 'Đang gửi lời chúc…';
+
+    try {
+        const response = await fetch(guestbookUrl, {
+            method: 'POST',
+            body: new URLSearchParams(pendingWish),
         });
+        if (!response.ok) throw new Error('Không gửi được lời chúc.');
+        const { wish } = await response.json();
+        showWish(wish, true);
+        wishForm.reset();
+        pendingWish = undefined;
+        wishStatus.textContent = 'Cảm ơn bạn! Lời chúc đã được lưu.';
+    } catch {
+        wishStatus.textContent = 'Chưa gửi được lời chúc. Bạn thử lại nhé.';
+    } finally {
+        wishSubmit.disabled = wishName.disabled = wishMessage.disabled = false;
+    }
 });
 
 // --- XEM ẢNH CƯỚI ---

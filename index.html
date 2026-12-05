@@ -24,7 +24,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=album-1">
+    <link rel="stylesheet" href="style.css?v=wishes-1">
 </head>
 <body class="no-scroll">
 <div class="mobile-container">
@@ -173,7 +173,7 @@
                 <nav class="event-actions" aria-label="Thao tác dành cho khách mời">
                     <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85+vu+quy+%26+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+%7C+V%C5%A9+Tuy%E1%BA%BFt+%26+Th%C3%A0nh+%C4%90o%C3%A0n&amp;dates=20261227%2F20261228&amp;ctz=Asia%2FHo_Chi_Minh&amp;details=08%3A30+%E2%80%93+L%E1%BB%85+vu+quy+t%E1%BA%A1i+t%C6%B0+gia+nh%C3%A0+g%C3%A1i%2C+ph%C6%B0%E1%BB%9Dng+T%C3%A2n+Kh%C3%A1nh.%0A11%3A00+%E2%80%93+Ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+t%E1%BA%A1i+S%E1%BA%A3nh+Hoa+H%E1%BB%93ng+1%2C+Rosa+Palace%2C+ph%C6%B0%E1%BB%9Dng+An+Ph%C3%BA." target="_blank" class="btn-main">Lưu lịch</a>
                     <a class="event-action" href="#location">Xem địa điểm</a>
-                    <a class="event-action" href="#rsvp">Xác nhận tham dự</a>
+                    <a class="event-action" href="#rsvp">Gửi lời chúc</a>
                 </nav>
             </div>
         </div>
@@ -240,36 +240,31 @@
         </div>
     </section>
 
-    <!-- XÁC NHẬN THAM GIA -->
-    <section id="rsvp">
+    <!-- SỔ LỜI CHÚC -->
+    <section id="rsvp" data-guestbook-url="https://vu-tuyet-thanh-doan-loi-chuc.ariddish32.chatgpt.site/api/wishes">
         <div class="container">
-            <div style="text-align: center; margin-top: 50px;" data-aos="fade-up">
-                <div class="section-title" style="margin-bottom: 20px;">Xác Nhận Tham Gia</div>
-                <p style="color: #666; margin-bottom: 30px;">
-                    Sự hiện diện của bạn là niềm vinh hạnh của chúng mình!<br>
-                </p>
-                <form id="wedding-form" class="rsvp-form">
-                    <div class="input-group">
-                        <input type="text" name="TenKhach" aria-label="Tên của bạn" placeholder="Tên của bạn" required>
-                    </div>
-                    <div class="input-group">
-                        <select name="SoLuong" aria-label="Số người tham dự" required>
-                            <option value="" disabled selected>Bạn đi mấy người?</option>
-                            <option value="1">Mình đi 1 mình</option>
-                            <option value="2">Mình đi 2 người</option>
-                            <option value="3">Mình đi 3 người</option>
-                            <option value="4">Mình đi 4 người</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <textarea name="LoiNhan" aria-label="Lời chúc" rows="3" placeholder="Lời chúc gửi đến cô dâu chú rể..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-main submit-btn">
-                        <i class="fas fa-paper-plane"></i> Gửi Xác Nhận
-                    </button>
-                </form>
+            <h2 class="section-title">Gửi Lời Chúc</h2>
+            <form id="wedding-form" class="rsvp-form" method="post">
+                <div class="input-group">
+                    <label for="wish-name">Tên của bạn</label>
+                    <input id="wish-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+                </div>
+                <div class="input-group">
+                    <label for="wish-message">Lời chúc đến cô dâu và chú rể</label>
+                    <textarea id="wish-message" name="message" rows="4" maxlength="500" required></textarea>
+                </div>
+                <p class="wish-note">Tên và lời chúc sẽ hiển thị công khai trên thiệp.</p>
+                <button type="submit" class="btn-main submit-btn">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Gửi Lời Chúc
+                </button>
+                <p id="form-message" class="wish-status" role="status" hidden></p>
+            </form>
+            <div class="wish-book">
+                <h3>Lời chúc của khách mời</h3>
+                <p id="wish-list-status" class="wish-status" role="status">Đang tải lời chúc…</p>
+                <ul id="wish-list"></ul>
+                <button id="more-wishes" class="btn-main" type="button" hidden>Xem thêm lời chúc</button>
             </div>
-            <div id="form-message" style="margin-top: 30px; display: none;"></div>
         </div>
     </section>
 
@@ -1504,6 +1499,6 @@ Ivf6VG3agB1Sp0qKpU6UAPooooAKToOKWkPSgCCiiigAr+Bv/grt/wA5fv8Au3//ANs6/vkr+Bv/AIK7
 <!-- Libraries -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <!-- Custom JS -->
-<script src="script.js?v=album-1"></script>
+<script src="script.js?v=wishes-1"></script>
 </body>
 </html>

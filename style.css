@@ -820,7 +820,7 @@ section { padding: 60px 0; position: relative; }
 .footer-names { margin-bottom: 10px; color: var(--wine); font: italic 600 1.55rem var(--font-serif); }
 footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; font-size: 0.8rem; }
 
-/* --- RSVP FORM --- */
+/* --- SỔ LỜI CHÚC --- */
 .rsvp-form {
     max-width: 400px;
     margin: 0 auto;
@@ -831,7 +831,6 @@ footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; 
 }
 .input-group { margin-bottom: 15px; }
 .rsvp-form input, 
-.rsvp-form select, 
 .rsvp-form textarea {
     width: 100%;
     padding: 12px 15px;
@@ -844,12 +843,43 @@ footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; 
     transition: all 0.3s;
 }
 .rsvp-form input:focus, 
-.rsvp-form select:focus, 
 .rsvp-form textarea:focus {
     border-color: var(--primary);
     background: #fff;
     box-shadow: 0 0 5px rgba(188, 136, 135, 0.2);
 }
 .submit-btn { width: 100%; margin-top: 10px; border: none; }
-.msg-success { color: #4CAF50; font-weight: 600; }
-.msg-error { color: #f44336; font-weight: 600; }
+#rsvp label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--wine);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+.wish-note, .wish-status {
+    color: #714d57;
+    line-height: 1.6;
+    font-size: 0.85rem;
+}
+.wish-status { margin-top: 12px; }
+.wish-book {
+    max-width: 400px;
+    margin: 28px auto 0;
+}
+.wish-book h3 {
+    color: var(--wine);
+    font: 700 1.65rem var(--font-serif);
+}
+#wish-list { display: grid; gap: 10px; margin-top: 12px; list-style: none; }
+#wish-list li {
+    padding: 14px 16px;
+    border-left: 2px solid var(--primary);
+    border-radius: 7px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+#wish-list strong { color: var(--wine); }
+#wish-list p { margin-top: 4px; color: var(--ink); line-height: 1.6; white-space: pre-wrap; }
+#more-wishes { margin-top: 14px; }
+#rsvp [hidden] { display: none; }
+#rsvp button:disabled { opacity: 0.65; cursor: wait; }
