@@ -92,7 +92,15 @@ const wishList = document.getElementById('wish-list');
 const listStatus = document.getElementById('wish-list-status');
 const moreWishes = document.getElementById('more-wishes');
 const displayedWishes = new Set();
-let olderThan = null;
+const wishesPerPage = 5;
+let visibleLimit = wishesPerPage;
+const wishObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('wish-reveal');
+        wishObserver.unobserve(entry.target);
+    }
+}, { threshold: 0.12 });
 let pendingWish;
 
 function showWish(wish, newest = false) {
@@ -100,13 +108,27 @@ function showWish(wish, newest = false) {
     displayedWishes.add(wish.id);
 
     const card = document.createElement('li');
+    card.dataset.wishId = wish.id;
+    card.style.setProperty('--wish-delay', (wishList.children.length % wishesPerPage * 45) + 'ms');
     const author = document.createElement('strong');
     const message = document.createElement('p');
     author.textContent = wish.name;
     message.textContent = wish.message;
     card.append(author, message);
-    if (newest) wishList.prepend(card);
-    else wishList.append(card);
+    if (newest) {
+        card.classList.add('wish-new');
+        wishList.prepend(card);
+        if (wishList.children.length > visibleLimit) {
+            const oldest = wishList.lastElementChild;
+            displayedWishes.delete(Number(oldest.dataset.wishId));
+            wishObserver.unobserve(oldest);
+            oldest.remove();
+            moreWishes.hidden = false;
+        }
+    } else {
+        wishList.append(card);
+        wishObserver.observe(card);
+    }
     listStatus.hidden = true;
 }
 
@@ -114,13 +136,17 @@ async function loadWishes() {
     moreWishes.disabled = true;
     try {
         const url = new URL(guestbookUrl);
-        if (olderThan !== null) url.searchParams.set('before', olderThan);
+        const oldest = wishList.lastElementChild;
+        if (oldest) url.searchParams.set('before', oldest.dataset.wishId);
         const response = await fetch(url);
         if (!response.ok) throw new Error('Không tải được lời chúc.');
         const { wishes, next } = await response.json();
-        wishes.forEach(wish => showWish(wish));
-        olderThan = next;
-        moreWishes.hidden = next === null;
+        const page = wishes.filter(wish => !displayedWishes.has(wish.id));
+        const count = oldest ? wishesPerPage : Math.max(0, wishesPerPage - wishList.children.length);
+        const batch = page.slice(0, count);
+        batch.forEach(wish => showWish(wish));
+        visibleLimit = Math.max(visibleLimit, wishList.children.length);
+        moreWishes.hidden = page.length <= count && next === null;
         moreWishes.textContent = 'Xem thêm lời chúc';
         listStatus.textContent = 'Bạn có thể gửi lời chúc đầu tiên.';
         listStatus.hidden = displayedWishes.size > 0;

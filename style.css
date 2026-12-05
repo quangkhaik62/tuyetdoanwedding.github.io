@@ -865,21 +865,40 @@ footer { background: #fff; padding: 40px 20px; text-align: center; color: #999; 
 .wish-book {
     max-width: 400px;
     margin: 28px auto 0;
+    padding: clamp(16px, 5vw, 26px);
+    border: 1px solid #ba8965;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at top, #7d354b, #4b152b 80%);
+    box-shadow: 0 12px 28px #4b152b30;
 }
 .wish-book h3 {
-    color: var(--wine);
-    font: 700 1.65rem var(--font-serif);
+    color: #fff1d7;
+    text-align: center;
+    font: italic 700 1.9rem var(--font-serif);
 }
-#wish-list { display: grid; gap: 10px; margin-top: 12px; list-style: none; }
+.wish-book .wish-status { color: #f1dbc4; text-align: center; }
+#wish-list { display: grid; gap: 12px; margin-top: 16px; list-style: none; }
 #wish-list li {
     padding: 14px 16px;
-    border-left: 2px solid var(--primary);
-    border-radius: 7px;
-    background: #fff;
+    border: 1px solid #dabd8b;
+    border-left: 3px solid #bc8a55;
+    border-radius: 8px;
+    background: #fff5e5;
+    box-shadow: 0 3px 10px #280c1a40;
     overflow-wrap: anywhere;
 }
-#wish-list strong { color: var(--wine); }
+#wish-list strong { color: var(--wine); font: italic 700 1.4rem var(--font-serif); }
 #wish-list p { margin-top: 4px; color: var(--ink); line-height: 1.6; white-space: pre-wrap; }
-#more-wishes { margin-top: 14px; }
+#wish-list .wish-reveal { animation: wedding-reveal 460ms var(--wish-delay) ease-out both; }
+#wish-list .wish-new { animation: wish-arrival 920ms ease-out both; }
+@keyframes wish-arrival {
+    0% { opacity: 0; transform: translateY(12px); box-shadow: 0 0 0 0 #efc786bb; }
+    36% { opacity: 1; transform: translateY(0); box-shadow: 0 0 0 4px #efc786aa; }
+    100% { box-shadow: 0 3px 10px #280c1a40; }
+}
+#more-wishes { display: block; margin: 16px auto 0; background: #eed19b; color: var(--wine); }
+@media (prefers-reduced-motion: reduce) {
+    #wish-list .wish-reveal, #wish-list .wish-new { animation: none; }
+}
 #rsvp [hidden] { display: none; }
 #rsvp button:disabled { opacity: 0.65; cursor: wait; }
