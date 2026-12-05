@@ -157,6 +157,83 @@ viewerImage.addEventListener('touchend', (event) => {
     }
 }, { passive: true });
 
+// --- ALBUM TRƯỢT NGANG ---
+const gallery = document.querySelector('.gallery-wall');
+const galleryToggle = document.querySelector('.gallery-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let firstRepeatedCard;
+
+function addLoopPhotos() {
+    if (firstRepeatedCard) return;
+    photoButtons.forEach((button, index) => {
+        const copy = button.parentElement.cloneNode(true);
+        const trigger = copy.querySelector('button');
+        copy.setAttribute('aria-hidden', 'true');
+        trigger.tabIndex = -1;
+        trigger.addEventListener('click', () => {
+            showPhoto(index);
+            photoViewer.showModal();
+        });
+        gallery.append(copy);
+        firstRepeatedCard ??= copy;
+    });
+}
+
+let galleryVisible = false;
+let galleryPaused = reducedMotion.matches;
+let resumeAt = 0;
+let previousFrame = 0;
+let remainder = 0;
+let frame = 0;
+const canHover = matchMedia('(hover: hover)');
+
+function moveGallery(now) {
+    const elapsed = Math.min(now - (previousFrame || now), 50);
+    previousFrame = now;
+    if (galleryPaused || now < resumeAt || photoViewer.open ||
+        (canHover.matches && gallery.matches(':hover')) || gallery.querySelector(':focus-visible')) {
+        frame = requestAnimationFrame(moveGallery);
+        return;
+    }
+
+    remainder += elapsed * 0.025;
+    const step = Math.floor(remainder);
+    if (step > 0) {
+        remainder -= step;
+        const loopWidth = firstRepeatedCard.offsetLeft - gallery.firstElementChild.offsetLeft;
+        if (loopWidth > 0) gallery.scrollLeft = (gallery.scrollLeft + step) % loopWidth;
+    }
+    frame = requestAnimationFrame(moveGallery);
+}
+
+function updateGalleryPlayback() {
+    galleryToggle.textContent = galleryPaused ? 'Chạy album' : 'Tạm dừng album';
+    cancelAnimationFrame(frame);
+    previousFrame = 0;
+    if (galleryVisible && !galleryPaused && !document.hidden) {
+        addLoopPhotos();
+        frame = requestAnimationFrame(moveGallery);
+    }
+}
+
+galleryToggle.hidden = false;
+galleryToggle.addEventListener('click', () => {
+    galleryPaused = !galleryPaused;
+    updateGalleryPlayback();
+});
+reducedMotion.addEventListener('change', (event) => {
+    galleryPaused = event.matches;
+    updateGalleryPlayback();
+});
+document.addEventListener('visibilitychange', updateGalleryPlayback);
+for (const event of ['pointerdown', 'pointerup', 'touchend', 'wheel']) {
+    gallery.addEventListener(event, () => { resumeAt = performance.now() + 2500; }, { passive: true });
+}
+new IntersectionObserver(([entry]) => {
+    galleryVisible = entry.isIntersecting;
+    updateGalleryPlayback();
+}).observe(gallery);
+
 // --- LƯU MÃ MỪNG CƯỚI ---
 const giftQr = document.querySelector('#gift .qr-img');
 const qrDownload = document.querySelector('.qr-download');

@@ -595,28 +595,37 @@ section { padding: 60px 0; position: relative; }
     font: italic 500 1.4rem var(--font-serif);
 }
 .gallery-wall {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 15px;
-    padding: 10px;
-    position: relative; z-index: 1; 
+    position: relative;
+    display: flex;
+    gap: 16px;
+    padding: 12px 4px 18px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #c59a79 transparent;
 }
-.photo-card { 
-    background: white; 
-    padding: 7px 7px 29px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
-    position: relative; 
-    border-radius: 2px;
-    width: 100%;
-    transition: transform 0.3s ease;
+.gallery-toggle:not([hidden]) {
+    display: block;
+    min-height: 44px;
+    margin: 6px auto 0;
+    padding: 8px 16px;
+    border: 1px solid #eed19b80;
+    border-radius: 50px;
+    background: transparent;
+    color: #fff4e3;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
 }
-.photo-card:nth-child(odd) { transform: rotate(-2deg); }
-.photo-card:nth-child(even) { transform: rotate(2deg); }
-.photo-card:hover { 
-    transform: scale(1.02) rotate(0deg) !important; 
-    z-index: 10; 
-    box-shadow: 0 15px 30px rgba(0,0,0,0.2); 
+.photo-card {
+    flex: 0 0 min(82%, 350px);
+    position: relative;
+    border-radius: 4px;
+    padding: 8px 8px 29px;
+    background: #fff6e9;
+    box-shadow: 0 8px 16px #21091344;
 }
+.photo-card:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
 .photo-inner { 
     display: block;
     width: 100%; 
@@ -670,7 +679,6 @@ section { padding: 60px 0; position: relative; }
     cursor: pointer;
 }
 .viewer-close { position: absolute; top: 16px; right: 16px; }
-.photo-card:hover .photo-inner img { transform: scale(1.1); }
 .photo-caption { 
     position: absolute; bottom: 7px; width: 100%; left: 0;
     text-align: center; color: #BC8887; font-size: 1.2rem; 
